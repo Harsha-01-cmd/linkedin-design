@@ -38,6 +38,10 @@ public final class NotificationService implements PostActivityObserver {
         found.markRead();
     }
 
+    public void markAllRead(Member member) {
+        inboxFor(member).forEach(Notification::markRead);
+    }
+
     @Override
     public void onActivity(PostActivity activity) {
         Member recipient = activity.post().author();

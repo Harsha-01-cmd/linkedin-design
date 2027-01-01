@@ -104,4 +104,8 @@ public final class LinkedInPlatform {
     public void markNotificationRead(String memberId, String notificationId) {
         notifications.markRead(members.get(memberId), notificationId);
     }
+
+    public void markAllNotificationsRead(String memberId) {
+        notifications.markAllRead(members.get(memberId));
+    }
 }

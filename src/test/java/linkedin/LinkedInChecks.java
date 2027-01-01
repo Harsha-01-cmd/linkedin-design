@@ -69,6 +69,9 @@ public final class LinkedInChecks {
         check(platform.notificationsFor(jo.id()).stream()
                         .filter(item -> item.id().equals(notification.id())).findFirst().orElseThrow().isRead(),
                 "Member should be able to mark notification as read");
+        platform.markAllNotificationsRead(jo.id());
+        check(platform.unreadNotificationsFor(jo.id()).isEmpty(),
+                "Member should be able to clear all unread notifications");
         check(samPost.author().equals(sam), "Post author should be preserved");
 
         System.out.println("LinkedIn checks passed.");

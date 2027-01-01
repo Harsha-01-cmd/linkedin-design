@@ -9,6 +9,7 @@ A Java 17 in-memory professional networking application. Members maintain profil
 - Connection invitations with accept, reject, and cancel flows
 - Posts, likes, and comments
 - Activity notifications for network interactions
+- Read and unread notification inbox management
 - Chronological feed from a member and their connections
 - Case-insensitive member search by profile information
 
