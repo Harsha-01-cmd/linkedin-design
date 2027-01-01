@@ -1,38 +1,67 @@
 # LinkedIn Network LLD
 
-A Java 17 in-memory professional networking application. Members maintain profiles, form connections, share posts, interact with updates, receive notifications, view a personalized feed, and discover other members.
+A Java 17, in-memory low-level design for a professional networking platform. Members build profiles, connect with one another, share posts, interact with updates, receive notifications, and browse a personalized feed.
 
 ## Features
 
-- Member and professional profile management
-- Skills, education, and work history
-- Connection invitations with accept, reject, and cancel flows
-- Posts, likes, and comments
-- Activity notifications for network interactions
-- Read and unread notification inbox management
-- Chronological feed from a member and their connections
-- Case-insensitive member search by profile information
+- Register members with unique, case-normalized email addresses
+- Maintain profile headlines, summaries, skills, education, and employment history
+- Send, accept, reject, or cancel connection invitations; remove accepted connections
+- Publish posts, add likes, and comment
+- Deliver notifications for connection and post activity; mark individual or all notifications as read
+- Browse a paginated, newest-first feed containing your own posts and posts from accepted connections
+- Search members by name, headline, summary, or skill
 
-## Design
+## Design overview
 
-The project separates member/profile data from the services that manage invitations, posts, notifications, feeds, and discovery. Observer callbacks distribute activity notifications; feed ordering is replaceable through a sorting strategy.
+`LinkedInPlatform` is the application facade. It validates member identity at service boundaries and coordinates the focused in-memory services.
+
+| Component | Responsibility |
+| --- | --- |
+| `model` | Members, profiles, work and education history, invitations, posts, comments, and notifications |
+| `service.MemberDirectory` | Registration, lookup, email uniqueness, and profile search |
+| `service.ConnectionService` | Invitation lifecycle and accepted connection graph |
+| `service.PostService` | Post publishing and member interactions |
+| `service.NotificationService` | Notification inboxes and post activity observation |
+| `service.FeedService` | Network-scoped feed assembly and pagination |
+| `feed.FeedSortStrategy` | Replaceable feed ordering |
+
+### Main interaction flows
+
+**Connect:** A member sends an invitation; only the recipient can accept or reject it, and only the sender can cancel it. A pending invitation becomes an accepted connection only after acceptance.
+
+**Share:** Members publish updates. Likes are unique per member and post. Comments and new likes notify the post author, while a member's activity on their own post does not generate a self-notification.
+
+**Read the feed:** Feed queries include the viewer's posts and posts from currently accepted connections. Results are ordered newest first by default and support offset/limit pagination.
 
 ## Requirements
 
-- Java 17 or later
+- JDK 17 or later
 - Maven 3.8 or later
 
-## Build and run
+There are no third-party runtime dependencies.
+
+## Run
+
+Compile and launch the demonstration:
 
 ```bash
 mvn clean compile
 mvn exec:java -Dexec.mainClass="org.example.Main"
 ```
 
-Run the focused checks:
+The demo creates member profiles, accepts a connection invitation, publishes and reacts to a post, and shows the personalized feed and member search.
+
+## Verify
+
+Run the standalone integration checks:
 
 ```bash
 mvn test-compile exec:java -Dexec.classpathScope=test -Dexec.mainClass="linkedin.LinkedInChecks"
 ```
 
-This project is an in-memory learning design; it does not provide authentication, persistence, real-time delivery, or production privacy controls.
+The checks cover invitation authorization, connection lifecycle, profile search, post interactions, notification state, and feed visibility and pagination.
+
+## Scope and limitations
+
+This project is an educational in-memory model, not a production social network. Data is lost when the process exits. It does not implement authentication, database persistence, messaging, job listings, rate limiting, or real-time notification delivery.
