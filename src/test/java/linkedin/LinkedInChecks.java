@@ -56,6 +56,9 @@ public final class LinkedInChecks {
         check(platform.notificationsFor(jo.id()).stream()
                         .anyMatch(notification -> notification.type() == NotificationType.POST_COMMENTED),
                 "Post comment should notify its author");
+        check(platform.removeConnection(sam.id(), jo.id()), "Either member should be able to remove a connection");
+        check(platform.connectionsOf(sam.id()).isEmpty(), "Removed connection should no longer appear in the network");
+        check(platform.feed(sam.id()).size() == 1, "Removed member posts should leave the personalized feed");
 
         var cancelable = platform.requestConnection(lee.id(), sam.id());
         platform.cancelConnectionRequest(cancelable.id(), lee.id());

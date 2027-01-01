@@ -54,6 +54,12 @@ public final class ConnectionService {
         return accepted.containsKey(pairKey(first, second));
     }
 
+    public boolean removeConnection(Member first, Member second) {
+        Objects.requireNonNull(first, "first");
+        Objects.requireNonNull(second, "second");
+        return accepted.remove(pairKey(first, second)) != null;
+    }
+
     public List<Member> connectionsOf(Member member) {
         Objects.requireNonNull(member, "member");
         return accepted.values().stream()

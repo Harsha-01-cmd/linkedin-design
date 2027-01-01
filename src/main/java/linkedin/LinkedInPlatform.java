@@ -89,6 +89,10 @@ public final class LinkedInPlatform {
         return connections.connectionsOf(members.get(memberId));
     }
 
+    public boolean removeConnection(String firstMemberId, String secondMemberId) {
+        return connections.removeConnection(members.get(firstMemberId), members.get(secondMemberId));
+    }
+
     public List<Notification> notificationsFor(String memberId) {
         return notifications.inboxFor(members.get(memberId));
     }
